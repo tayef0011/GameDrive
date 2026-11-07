@@ -27,8 +27,8 @@ def check_device(path):
     """Fail with a clear message if the keyboard path is unusable."""
     try:
         dev = InputDevice(path)
-    except FileNotFoundError:
-        sys.exit(f"Error: {path} does not exist. Run: python main.py list")
+    except (FileNotFoundError, NotADirectoryError):
+        sys.exit(f"Error: {path} does not exist or is not a valid input device. Run: python main.py list")
     except PermissionError:
         sys.exit(f"Error: permission denied for {path}.")
     name = dev.name
@@ -64,7 +64,10 @@ def cmd_monitor(args):
 def cmd_run(args):
     check_device(args.keyboard)
 
-    mapping = load_mapping(KEYMAP)
+    try:
+        mapping = load_mapping(KEYMAP)
+    except ValueError as err:
+        sys.exit(f"Error: invalid key mapping: {err}")
 
     mapper = ControllerMapper()
     mapper.mapping = mapping
