@@ -63,26 +63,55 @@ def cmd_monitor(args):
 
 def cmd_run(args):
     check_device(args.keyboard)
+
     mapping = load_mapping(KEYMAP)
+
     mapper = ControllerMapper()
     mapper.mapping = mapping
+
     allowed = set(mapping.values())
 
     try:
         controller = VirtualController()
+
     except RuntimeError as err:
         sys.exit(f"Error: {err}")
 
-    print("Virtual gamepad created. Press keys; Ctrl+C to stop.")
     try:
-        worker.listen(args.keyboard, allowed,
-                      make_handler(mapper, controller))
-    except KeyboardInterrupt:
-        print("\nStopping.")
+        if args.no_gui:
+            print(
+                "Virtual gamepad created. "
+                "Press keys; Ctrl+C to stop."
+            )
+
+            try:
+                worker.listen(
+                    args.keyboard,
+                    allowed,
+                    make_handler(mapper, controller)
+                )
+
+            except KeyboardInterrupt:
+                print("\nStopping.")
+
+        else:
+            from game_input.dashboard import run_dashboard
+
+            print(
+                "Virtual gamepad created. "
+                "Opening dashboard."
+            )
+
+            run_dashboard(
+                args.keyboard,
+                allowed,
+                mapper,
+                controller
+            )
+
     finally:
         controller.close()
         print("Virtual gamepad removed.")
-
 
 def main():
     parser = argparse.ArgumentParser(description="Linux game input manager")
