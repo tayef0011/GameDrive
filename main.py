@@ -3,6 +3,7 @@ import os
 import sys
 
 from evdev import InputDevice
+from evdev.uinput import UInputError
 
 from game_input.controller import VirtualController
 from game_input.devices import VIRTUAL_PAD_NAME, enumerate_devices
@@ -70,7 +71,7 @@ def cmd_run(args):
 
     try:
         controller = VirtualController()
-    except RuntimeError as err:
+    except (RuntimeError, UInputError) as err:
         sys.exit(f"Error: {err}")
 
     print("Virtual gamepad created. Press keys; Ctrl+C to stop.")
