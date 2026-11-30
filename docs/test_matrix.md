@@ -13,7 +13,7 @@ are NOT YET RUN; they need the Ubuntu VM.
 | T06 | physical W -> ABS_Y -32767 then 0 | NOT YET RUN | Handler logic unit-tested with a fake controller; real run needs VM. |
 | T07 | Space / Shift -> BTN_SOUTH / BTN_TR | NOT YET RUN | Space unit-tested; hardware run needs VM. |
 | T08 | W+S, A+D conflicts | PARTIAL | W+S cancel passes in R's unit test; A+D and hardware not tested. |
-| T09 | Ctrl+C removes virtual pad | PARTIAL | R's close test passed in WSL; Ctrl+C on main.py run not tested. |
+| T09 | Ctrl+C removes virtual pad | PASS (synthetic) | Ctrl+C on main.py run printed "Virtual gamepad removed." WSL2. |
 | T10 | permissions / bad path errors | PARTIAL | Bad path (event99) gives clear error. uinput-denied message fix made; needs VM check. |
 | T11 | GUI dashboard | NOT BUILT | Optional (Level C). |
 | T12 | regression: unittest | PASS (partial) | 17 own tests + R's 4 mapping tests pass. R's 2 uinput tests need /dev/uinput access. |
