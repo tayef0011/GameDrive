@@ -1,8 +1,8 @@
 {
-  "move_up": "KEY_W",
-  "move_down": "KEY_S",
-  "move_left": "KEY_A",
-  "move_right": "KEY_D",
-  "jump": "KEY_SPACE",
-  "sprint": "KEY_LEFTSHIFT"
+    "move_up": "KEY_W",
+    "move_down": "KEY_S",
+    "move_left": "KEY_A",
+    "move_right": "KEY_D",
+    "jump": "KEY_SPACE",
+    "sprint": "KEY_LEFTSHIFT"
 }
