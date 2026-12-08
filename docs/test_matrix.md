@@ -32,3 +32,86 @@ Ubuntu VM.
 4. Earlier suspicion: mapper emits both ABS_X and ABS_Y on every key.
    NOT reproduced in evtest, where each key gave only one axis event
    (single-key presses only; held-key combinations not tested).
+
+---
+
+# Module 02: Multi-Device Virtualization and Fault Recovery
+
+## Test environment
+
+- Platform: Ubuntu on WSL2
+- Kernel: 6.18.58.1-microsoft-standard-WSL2
+- Python: 3.14
+- pyudev: 0.24.5
+- Git branch: indro-work
+- Virtual gamepads: 2
+- Physical keyboards available to Linux: 0
+
+## Module 02 acceptance test matrix
+
+| ID | Test | Status | Evidence / note |
+|----|------|--------|-----------------|
+| M01 | Two independent virtual gamepads | PASS | Both P1 and P2 registered and visible in evtest. |
+| M02 | Same-key input isolation | PASS (simulated) | Both sessions independently produced ABS_Y=-32767. Physical input pending. |
+| M03 | Independent movement and buttons | PASS (simulated) | P1 and P2 produced independent axis and button events. |
+| M04 | Disconnect neutralizes affected player | PASS (simulated) | P2 reset to neutral while P1 retained ABS_X=32767. |
+| M05 | Reconnection without restarting | PARTIAL | Session resync passed. Physical reconnection pending. |
+| M06 | Missing keyboard automatically attaches | PARTIAL | WAITING state verified. Automatic attachment pending. |
+| M07 | Duplicate aliases and devices rejected | PASS (CLI and mocked) | Duplicate alias produced expected ValueError. |
+| M08 | Permission error and retry | NOT RUN | Requires accessible input device. |
+| M09 | SYN_DROPPED recovery | PASS (mocked) | MultiManager unit test passed. |
+| M10 | Ctrl+C removes both gamepads | PASS | Device removal and UI_DEV_DESTROY verified. |
+| M11 | Baseline regression and original GUI | PARTIAL | 33 unit tests passed. Original list command works. GUI pending. |
+| M12 | Three physical recovery trials | NOT RUN | Physical hardware unavailable in current WSL2 setup. |
+
+## Automated tests
+
+- Original regression tests: 21/21 passed.
+- PlayerSession tests: 6/6 passed.
+- MultiManager tests: 6/6 passed.
+- Total: 33/33 passed.
+
+## Simulated demonstration results
+
+| Test | Player 1 | Player 2 | Result |
+|------|----------|----------|--------|
+| 1 | ABS_Y=-32767 | Neutral | PASS |
+| 2 | ABS_Y=-32767 | ABS_Y=-32767 | PASS |
+| 3 | Neutral | ABS_Y=-32767 | PASS |
+| 4 | ABS_X=32767 | ABS_Y=-32767 | PASS |
+| 5 | ABS_X=32767 | Neutral | PASS |
+| 6 | ABS_X=32767 | ABS_X=-32767 | PASS |
+| 7 | BTN_SOUTH=1 | BTN_TR=1 | PASS |
+| 8 | All neutral | All neutral | PASS |
+
+Total: 8/8 simulated demonstration tests passed.
+
+The demonstration uses direct PlayerSession method calls
+and real Linux virtual gamepads. It does not verify physical
+keyboard routing or actual USB hot-plug recovery.
+
+## Kernel system-call evidence
+
+- openat("/dev/uinput"): successful for two devices.
+- UI_DEV_CREATE: successful for both virtual gamepads.
+- epoll_ctl: successful descriptor registration.
+- UI_DEV_DESTROY: successful for both virtual gamepads.
+
+Evidence directory: docs/multi-evidence/
+
+## Known limitations
+
+1. Physical keyboards are not exposed in the current WSL2 setup.
+2. Physical unplug/replug tests remain pending.
+3. Physical recovery latency has not been measured.
+4. Input-device permission recovery requires further testing.
+5. Original GUI regression testing remains pending.
+
+## Conclusion
+
+The Module 02 software implementation, automated unit tests,
+virtual gamepad output, simulated session isolation and
+state recovery tests passed.
+
+Full hardware acceptance requires further testing on Linux
+with two accessible physical keyboards.

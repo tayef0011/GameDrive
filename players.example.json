@@ -1,0 +1,4 @@
+{
+    "P1": "/dev/input/by-path/REPLACE-P1-event-kbd",
+    "P2": "/dev/input/by-path/REPLACE-P2-event-kbd"
+}

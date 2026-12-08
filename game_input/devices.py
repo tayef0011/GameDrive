@@ -24,7 +24,7 @@ def enumerate_devices():
         except PermissionError:
             found.append((path, "(permission denied)", "unknown"))
             continue
-        if dev.name == VIRTUAL_PAD_NAME:
+        if dev.name.startswith(VIRTUAL_PAD_NAME):
             dev.close()
             continue  # never use our own virtual pad as a source
         kind = classify(dev.capabilities(absinfo=False))
