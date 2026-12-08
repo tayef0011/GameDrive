@@ -1,0 +1,48 @@
+test_empty (test_devices.TestClassify.test_empty) ... ok
+test_keyboard (test_devices.TestClassify.test_keyboard) ... ok
+test_mouse (test_devices.TestClassify.test_mouse) ... ok
+test_other (test_devices.TestClassify.test_other) ... ok
+test_custom_key (test_keymap.TestKeymap.test_custom_key) ... ok
+test_default_loads (test_keymap.TestKeymap.test_default_loads) ... ok
+test_duplicate_rejected (test_keymap.TestKeymap.test_duplicate_rejected) ... ok
+test_invalid_key_rejected (test_keymap.TestKeymap.test_invalid_key_rejected) ... ok
+test_missing_action_rejected (test_keymap.TestKeymap.test_missing_action_rejected) ... ok
+test_space_button (test_main_handler.TestHandler.test_space_button) ... ok
+test_unmapped_key_sends_nothing (test_main_handler.TestHandler.test_unmapped_key_sends_nothing) ... ok
+test_w_press_and_release (test_main_handler.TestHandler.test_w_press_and_release) ... ok
+test_space (test_mapping.TestControllerMapper.test_space) ... ok
+test_w_press (test_mapping.TestControllerMapper.test_w_press) ... ok
+test_w_release (test_mapping.TestControllerMapper.test_w_release) ... ok
+test_w_s_cancel (test_mapping.TestControllerMapper.test_w_s_cancel) ... ok
+test_alias_conflict (test_multi_manager.TestManager.test_alias_conflict) ... Virtual controller created.
+First close successful.
+Second close successful.
+Clean shutdown test passed.
+P1: WAITING (pad remains registered)
+P1: CONFLICT: same event node
+P2: WAITING (pad remains registered)
+P2: CONFLICT: same event node
+ok
+test_drop_and_resync (test_multi_manager.TestManager.test_drop_and_resync) ... ok
+test_read_error_neutralizes (test_multi_manager.TestManager.test_read_error_neutralizes) ... P1: WAITING (pad remains registered)
+ok
+test_read_routes_to_own_pad (test_multi_manager.TestManager.test_read_routes_to_own_pad) ... ok
+test_remove_preserves_virtual_pad (test_multi_manager.TestManager.test_remove_preserves_virtual_pad) ... P1: WAITING (pad remains registered)
+ok
+test_stale_ready_event_ignored (test_multi_manager.TestManager.test_stale_ready_event_ignored) ... ok
+test_disconnect (test_multi_session.TestSessions.test_disconnect) ... ok
+test_isolation (test_multi_session.TestSessions.test_isolation) ... ok
+test_mapping_copy (test_multi_session.TestSessions.test_mapping_copy) ... ok
+test_opposites (test_multi_session.TestSessions.test_opposites) ... ok
+test_overflow (test_multi_session.TestSessions.test_overflow) ... ok
+test_reconnect (test_multi_session.TestSessions.test_reconnect) ... ok
+test_non_key_event_ignored (test_worker.TestApprovedEvent.test_non_key_event_ignored) ... ok
+test_press (test_worker.TestApprovedEvent.test_press) ... ok
+test_release (test_worker.TestApprovedEvent.test_release) ... ok
+test_repeat_ignored (test_worker.TestApprovedEvent.test_repeat_ignored) ... ok
+test_unapproved_key_ignored (test_worker.TestApprovedEvent.test_unapproved_key_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.010s
+
+OK

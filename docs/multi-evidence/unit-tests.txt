@@ -1,0 +1,23 @@
+test_alias_conflict (test_multi_manager.TestManager.test_alias_conflict) ... P1: WAITING (pad remains registered)
+P1: CONFLICT: same event node
+P2: WAITING (pad remains registered)
+P2: CONFLICT: same event node
+ok
+test_drop_and_resync (test_multi_manager.TestManager.test_drop_and_resync) ... ok
+test_read_error_neutralizes (test_multi_manager.TestManager.test_read_error_neutralizes) ... P1: WAITING (pad remains registered)
+ok
+test_read_routes_to_own_pad (test_multi_manager.TestManager.test_read_routes_to_own_pad) ... ok
+test_remove_preserves_virtual_pad (test_multi_manager.TestManager.test_remove_preserves_virtual_pad) ... P1: WAITING (pad remains registered)
+ok
+test_stale_ready_event_ignored (test_multi_manager.TestManager.test_stale_ready_event_ignored) ... ok
+test_disconnect (test_multi_session.TestSessions.test_disconnect) ... ok
+test_isolation (test_multi_session.TestSessions.test_isolation) ... ok
+test_mapping_copy (test_multi_session.TestSessions.test_mapping_copy) ... ok
+test_opposites (test_multi_session.TestSessions.test_opposites) ... ok
+test_overflow (test_multi_session.TestSessions.test_overflow) ... ok
+test_reconnect (test_multi_session.TestSessions.test_reconnect) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.004s
+
+OK

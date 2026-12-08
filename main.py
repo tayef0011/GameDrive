@@ -34,7 +34,7 @@ def check_device(path):
         sys.exit(f"Error: permission denied for {path}.")
     name = dev.name
     dev.close()
-    if name == VIRTUAL_PAD_NAME:
+    if name.startswith(VIRTUAL_PAD_NAME):
         sys.exit("Error: that is our own virtual gamepad, not a keyboard.")
     return name
 

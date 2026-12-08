@@ -1,0 +1,11 @@
+test_disconnect (test_multi_session.TestSessions.test_disconnect) ... ok
+test_isolation (test_multi_session.TestSessions.test_isolation) ... ok
+test_mapping_copy (test_multi_session.TestSessions.test_mapping_copy) ... ok
+test_opposites (test_multi_session.TestSessions.test_opposites) ... ok
+test_overflow (test_multi_session.TestSessions.test_overflow) ... ok
+test_reconnect (test_multi_session.TestSessions.test_reconnect) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
