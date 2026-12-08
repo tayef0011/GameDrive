@@ -1,5 +1,4 @@
 #!/bin/bash
-
-cd "$HOME/GameDrive" || exit 1
-source .venv/bin/activate
-python -m game_input.manager
+cd "$(dirname "$(realpath "$0")")" || exit 1
+source .venv/bin/activate || exit 1
+exec python -m game_input.launcher

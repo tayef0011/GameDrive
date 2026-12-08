@@ -167,3 +167,80 @@ restored during reconnection testing.
 
 Physical USB keyboard recovery and hardware recovery
 latency measurements remain pending.
+
+
+## Adaptive Controller Fault Correction Engine
+
+The second major module corrects faulty controller input
+before forwarding it to a Linux virtual gamepad.
+
+### Features
+
+- Automatic joystick center calibration
+- Adaptive dead-zone calculation
+- Stick drift and noise correction
+- Trigger range compensation
+- Button debounce filtering
+- Persistent JSON calibration profiles
+- Real-time diagnostic dashboard
+- Hardware fault simulation
+- Keyboard-controlled gameplay bridge
+- Performance benchmarking
+
+### Unified Application Launcher
+
+Install the required graphical and Linux utilities:
+
+    sudo apt install python3-tk gnome-terminal evtest acl
+
+Activate the virtual environment and install dependencies:
+
+    source .venv/bin/activate
+    python -m pip install -r requirements.txt
+
+Load uinput and grant appropriate device permissions:
+
+    sudo modprobe uinput
+    sudo setfacl -m u:$USER:rw /dev/uinput
+
+Start GameDrive:
+
+    ./launch.sh
+
+The launcher provides access to both modules,
+the diagnostic dashboard, simulators and automated tests.
+Selected input devices require appropriate permissions.
+
+### Integrated Performance Results
+
+| Metric | Result |
+|---|---:|
+| Integrated automated tests | 73/73 passed |
+| Synthetic idle samples | 220 |
+| Simulated idle drift reduction | 100% |
+| Button transition reduction | 80% |
+| Mean algorithm execution time | 1.059 us |
+| Mean kernel event latency | 3.380 ms |
+| P95 kernel event latency | 4.965 ms |
+| Maximum measured latency | 5.227 ms |
+| Matched kernel events | 20/20 |
+
+### Test Evidence
+
+See benchmark_results/ and docs/multi-evidence/
+for the recorded testing evidence.
+
+### Limitations
+
+GameDrive operates in Linux user space using existing
+kernel input interfaces.
+
+Fault correction benchmarks use simulated hardware faults.
+Physical damaged-controller testing and physical USB
+hot-plug recovery require further validation.
+
+SuperTuxKart recognizes the corrected virtual controller.
+Complete multiplayer gameplay validation remains pending.
+
+The measured kernel event latency does not represent
+total input-to-screen gaming latency.
