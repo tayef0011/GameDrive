@@ -1,0 +1,23 @@
+Ready: alternate simulator options 3 and 4, waiting about 1 second each. Target 20 source changes.
+Source changes: 1/20
+Source changes: 2/20
+Source changes: 3/20
+Source changes: 4/20
+Source changes: 5/20
+Source changes: 6/20
+Source changes: 7/20
+Source changes: 8/20
+Source changes: 9/20
+Source changes: 10/20
+Source changes: 11/20
+Source changes: 12/20
+Source changes: 13/20
+Source changes: 14/20
+Source changes: 15/20
+Source changes: 16/20
+Source changes: 17/20
+Source changes: 18/20
+Source changes: 19/20
+Source changes: 20/20
+Source changes=20; matched=20; unmatched=0
+Kernel event timestamp delay: n=20 mean=3.380 ms median=3.916 p95=4.965 max=5.227
