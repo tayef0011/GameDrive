@@ -115,3 +115,43 @@ state recovery tests passed.
 
 Full hardware acceptance requires further testing on Linux
 with two accessible physical keyboards.
+
+## Additional end-to-end synthetic keyboard testing
+
+Two synthetic keyboards were created using Linux uinput.
+MultiManager processed actual evdev input events and routed
+them to two independent virtual gamepads.
+
+| ID | Test | Result |
+|----|------|--------|
+| E01 | Two synthetic keyboards created | PASS |
+| E02 | Temporary keyboard aliases configured | PASS |
+| E03 | MultiManager attaches both keyboards | PASS |
+| E04 | Same-key input isolation | PASS |
+| E05 | Independent movement | PASS |
+| E06 | Independent button events | PASS |
+| E07 | Device removal and automatic neutralization | PASS |
+| E08 | Device reattachment without manager restart | PASS |
+| E09 | Clean shutdown | PASS |
+
+### Observed recovery results
+
+- P2 entered WAITING state after device removal.
+- P2 ABS_Y changed from -32767 to 0.
+- P2 BTN_TR changed from 1 to 0.
+- P1 continued accepting movement events.
+- P2 reconnected without restarting MultiManager.
+- P2 ABS_X=-32767 and BTN_TR=1 verified after reconnect.
+- Both virtual gamepads remained registered during recovery.
+
+### Limitations
+
+Synthetic keyboard aliases and permissions were restored
+manually after device recreation. MultiManager then
+reattached the device without restarting.
+
+This verifies kernel-level synthetic device recovery,
+not physical USB hot-plug recovery.
+
+Recovery latency was not measured because manual operations
+were involved. Physical hardware acceptance remains pending.

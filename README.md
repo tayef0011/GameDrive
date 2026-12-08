@@ -135,3 +135,35 @@ machine with physical keyboard passthrough for full validation.
 
 See docs/test_matrix.md for detailed test results and
 docs/multi-evidence/ for collected Module 02 evidence.
+
+## End-to-End Synthetic Keyboard Validation
+
+Two independent synthetic keyboards were created using
+Linux uinput with scripts/sim_multi_keyboard.py.
+
+All nine end-to-end synthetic tests passed:
+
+- Independent keyboard creation and attachment
+- Same-key input isolation
+- Independent movement and button events
+- Device removal detection
+- Automatic controller neutralization
+- Continued operation of the unaffected player
+- Device reattachment without restarting MultiManager
+- Complete resource cleanup
+
+Run the synthetic keyboard generator:
+
+    python scripts/sim_multi_keyboard.py
+
+The generator supports individual device removal and
+recreation using the commands:
+
+    drop 2
+    add 2
+
+Temporary aliases and device permissions were manually
+restored during reconnection testing.
+
+Physical USB keyboard recovery and hardware recovery
+latency measurements remain pending.
