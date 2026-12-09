@@ -1,0 +1,13 @@
+Synthetic idle samples: 220
+Calibration: (-32767, 4500, 32767) (-32767, -2000, 32767) deadzone: 0.0378
+Mean idle magnitude: 4927.50 -> 0.00 units
+Idle reduction: 100.00%
+Non-neutral corrected idle samples: 0
+right (32767, 0) PASS
+left (-32767, 0) PASS
+up (0, -32767) PASS
+down (0, 32767) PASS
+Left trigger: rest 80 -> 0; full 900 -> 1023
+Right trigger: rest 60 -> 0; full 850 -> 1023
+Button bounce: 10 raw transitions -> 2 stable transitions [1, 0]
+Stick algorithm only (includes timer overhead): n=20000 mean=1.059 us median=1.053 p95=1.340 max=14.312
