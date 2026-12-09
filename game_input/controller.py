@@ -2,7 +2,7 @@ from evdev import UInput, AbsInfo, ecodes as e
 
 
 class VirtualController:
-    def __init__(self):
+    def __init__(self, name="RUET Linux Virtual Gamepad"):
         axis = AbsInfo(
             value=0,
             min=-32767,
@@ -22,11 +22,10 @@ class VirtualController:
                 (e.ABS_Y, axis)
             ]
         }
-
         try:
             self.ui = UInput(
                 capabilities,
-                name="RUET Linux Virtual Gamepad"
+                name=name
             )
 
         except PermissionError:

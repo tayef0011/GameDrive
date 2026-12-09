@@ -1,4 +1,6 @@
-from evdev import InputDevice, list_devices, ecodes as e
+import glob
+
+from evdev import InputDevice, ecodes as e
 
 VIRTUAL_PAD_NAME = "RUET Linux Virtual Gamepad"
 
@@ -16,13 +18,13 @@ def classify(caps):
 def enumerate_devices():
     """Return a list of (path, name, kind) for real input devices."""
     found = []
-    for path in list_devices():
+    for path in sorted(glob.glob("/dev/input/event*")):
         try:
             dev = InputDevice(path)
         except PermissionError:
             found.append((path, "(permission denied)", "unknown"))
             continue
-        if dev.name == VIRTUAL_PAD_NAME:
+        if dev.name.startswith(VIRTUAL_PAD_NAME):
             dev.close()
             continue  # never use our own virtual pad as a source
         kind = classify(dev.capabilities(absinfo=False))
