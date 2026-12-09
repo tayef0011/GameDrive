@@ -9,6 +9,10 @@ from game_input.calibration import calibrate_stick
 from game_input.gamepad_reader import is_gamepad, read_position, read_ranges
 from game_input.button_trigger import correct_trigger, ButtonDebouncer, TRIGGER_MAX
 
+from game_input.calibration_profile import (
+    device_signature, make_profile, save_profile, load_profile
+)
+
 OUTPUT_NAME = 'GameDrive Corrected Controller'
 POLL_SECONDS = 0.005
 
@@ -54,7 +58,7 @@ def drain_events(device):
         pass
 
 
-def run(path, bypass=False, left_max=None, right_max=None, debounce_ms=20):
+def run(path, bypass=False, left_max=None, right_max=None, debounce_ms=20, profile_path=None, recalibrate=False):
     with closing(InputDevice(path)) as device:
         if device.name == OUTPUT_NAME:
             raise ValueError('Cannot use corrected controller as input')
@@ -73,34 +77,48 @@ def run(path, bypass=False, left_max=None, right_max=None, debounce_ms=20):
             if limit is not None and code not in trigger_codes:
                 raise ValueError('Requested trigger axis is not supported')
         print('Source:', device.name)
-        print('Keep both sticks and triggers released during calibration.')
-        print('Calibrating...', flush=True)
         x_range, y_range = read_ranges(device)
-        samples = []
-        trigger_samples = {c: [] for c in trigger_codes}
-        for _ in range(100):
-            drain_events(device)
-            samples.append(read_position(device))
+        signature = device_signature(device, [e.ABS_X, e.ABS_Y] + trigger_codes)
+        if bypass:
+            # Bypass must not read or overwrite a correction profile.
+            x_cal = (x_range[0], sum(x_range) / 2, x_range[1])
+            y_cal = (y_range[0], sum(y_range) / 2, y_range[1])
+            deadzone = 0
+            trigger_cal = {c: (trigger_info[c].min, trigger_info[c].max)
+                           for c in trigger_codes}
+        elif profile_path and not recalibrate:
+            x_cal, y_cal, deadzone, trigger_cal = load_profile(
+                profile_path, signature, e.ABS_X, e.ABS_Y, trigger_codes)
+            print('Calibration profile loaded:', profile_path)
+        else:
+            print('Keep both sticks and triggers released during calibration.')
+            print('Calibrating...', flush=True)
+            samples = []
+            trigger_samples = {c: [] for c in trigger_codes}
+            for _ in range(100):
+                drain_events(device)
+                samples.append(read_position(device))
+                for c in trigger_codes:
+                    trigger_samples[c].append(device.absinfo(c).value)
+                time.sleep(0.02)
+            x_cal, y_cal, deadzone = calibrate_stick(samples, x_range, y_range)
+            trigger_cal = {}
             for c in trigger_codes:
-                trigger_samples[c].append(device.absinfo(c).value)
-            time.sleep(0.02)
-        x_cal, y_cal, deadzone = calibrate_stick(samples, x_range, y_range)
+                info = trigger_info[c]
+                rest = round(median(trigger_samples[c]))
+                maximum = info.max if limits[c] is None else limits[c]
+                if not info.min <= rest < maximum <= info.max:
+                    raise ValueError('Invalid trigger calibration; release triggers and check maximum')
+                trigger_cal[c] = (rest, maximum)
+            if profile_path:
+                save_profile(profile_path, make_profile(signature, x_cal, y_cal,
+                                                        deadzone, trigger_cal))
+                print('Calibration profile saved:', profile_path)
         print('X calibration:', x_cal)
         print('Y calibration:', y_cal)
         print('Deadzone:', deadzone)
-        trigger_cal = {}
         for c in trigger_codes:
-            info = trigger_info[c]
-            rest = round(median(trigger_samples[c]))
-            maximum = info.max if limits[c] is None else limits[c]
-            if not info.min <= rest < maximum <= info.max:
-                raise ValueError('Invalid trigger calibration; release triggers and check maximum')
-            trigger_cal[c] = (info.min, info.max) if bypass else (rest, maximum)
             print(f'Trigger {e.ABS[c]}: rest={trigger_cal[c][0]}, max={trigger_cal[c][1]}')
-        if bypass:
-            x_cal = (x_range[0], sum(x_range)/2, x_range[1])
-            y_cal = (y_range[0], sum(y_range)/2, y_range[1])
-            deadzone = 0
         print('Correction: OFF' if bypass else 'Correction: ON')
         filters = {c: ButtonDebouncer(0 if bypass else debounce_ms) for c in buttons}
         controller = CorrectedController(trigger_codes, buttons)
@@ -145,11 +163,20 @@ def main():
     parser.add_argument('--left-max', type=int)
     parser.add_argument('--right-max', type=int)
     parser.add_argument('--debounce-ms', type=int, default=20)
+    parser.add_argument('--profile', help='Path to calibration JSON')
+    parser.add_argument('--recalibrate', action='store_true', help='Measure and save a new profile')
     args = parser.parse_args()
     try:
         if not 0 <= args.debounce_ms <= 100:
             raise ValueError('Debounce must be between 0 and 100 ms')
-        run(args.device, args.bypass, args.left_max, args.right_max, args.debounce_ms)
+        if args.recalibrate and not args.profile:
+            raise ValueError('--recalibrate requires --profile')
+        if args.bypass and (args.profile or args.left_max is not None or args.right_max is not None):
+            raise ValueError('Bypass cannot be combined with a profile or trigger limits')
+        if args.profile and not args.recalibrate and (args.left_max is not None or args.right_max is not None):
+            raise ValueError('Use --recalibrate to change saved trigger limits')
+        run(args.device, args.bypass, args.left_max, args.right_max,
+            args.debounce_ms, args.profile, args.recalibrate)
     except KeyboardInterrupt:
         print('\nController stopped.')
     except (OSError, ValueError) as error:
